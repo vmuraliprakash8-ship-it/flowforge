@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>Delete workflow?</h2>
+<mat-dialog-content>
+  <p>
+    <strong>{{ workflowName }}</strong> will be permanently removed. This action cannot be undone.
+  </p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>Cancel</button>
+  <button mat-flat-button color="warn" type="button" [mat-dialog-close]="true">Delete workflow</button>
+</mat-dialog-actions>

@@ -1,0 +1,34 @@
+<article
+  class="metric-card"
+  [class.metric-card--summary]="variant() === 'summary'"
+  [class.metric-card--compact]="variant() === 'compact'"
+>
+  <div class="metric-card__top">
+    <span class="metric-card__icon" [attr.data-tone]="metric().tone">
+      <mat-icon aria-hidden="true">{{ metric().icon }}</mat-icon>
+    </span>
+
+    @if (metric().change; as change) {
+      <span class="metric-card__change" [attr.data-direction]="change.direction">
+        <mat-icon aria-hidden="true">
+          {{
+            change.direction === 'positive'
+              ? 'trending_up'
+              : change.direction === 'negative'
+                ? 'trending_down'
+                : 'trending_flat'
+          }}
+        </mat-icon>
+        {{ change.value }}
+        <span>{{ change.description }}</span>
+      </span>
+    }
+  </div>
+
+  <p class="metric-card__label">{{ metric().label }}</p>
+  <strong class="metric-card__value">{{ metric().value }}</strong>
+
+  @if (metric().description) {
+    <p class="metric-card__description">{{ metric().description }}</p>
+  }
+</article>

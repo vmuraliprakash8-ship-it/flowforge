@@ -1,0 +1,126 @@
+<main class="workflow-builder" aria-labelledby="builder-title">
+  <header class="builder-heading">
+    <div>
+      <span class="eyebrow">WORKFLOW DESIGNER</span>
+      <h1 id="builder-title">Workflow builder</h1>
+      <p>Drag nodes onto the canvas, connect them, and configure each step.</p>
+    </div>
+    <div class="builder-actions">
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="!hasSavedConfiguration() || isLoading() || isSaving()"
+        (click)="loadConfiguration()"
+      >
+        <mat-icon aria-hidden="true">folder_open</mat-icon>
+        {{ isLoading() ? 'Loading...' : 'Load saved' }}
+      </button>
+      <button
+        mat-flat-button
+        color="primary"
+        type="button"
+        [disabled]="isLoading() || isSaving()"
+        (click)="saveConfiguration()"
+      >
+        <mat-icon aria-hidden="true">save</mat-icon>
+        {{ isSaving() ? 'Saving...' : 'Save workflow' }}
+      </button>
+    </div>
+  </header>
+
+  @if (message()) {
+    <p
+      class="builder-message"
+      [class.builder-message--error]="messageIsError()"
+      [attr.role]="messageIsError() ? 'alert' : 'status'"
+    >
+      <mat-icon aria-hidden="true">{{ messageIsError() ? 'error_outline' : 'info_outline' }}</mat-icon>
+      {{ message() }}
+    </p>
+  }
+
+  <section class="editor-layout">
+    <aside class="node-palette" aria-labelledby="palette-title">
+      <header class="panel-heading">
+        <h2 id="palette-title">Node library</h2>
+        <p>Drag a node onto the canvas or use Add.</p>
+      </header>
+      <div
+        class="palette-list"
+        cdkDropList
+        id="workflow-palette"
+        [cdkDropListData]="paletteData"
+        [cdkDropListConnectedTo]="paletteDropListIds"
+        [cdkDropListSortingDisabled]="true"
+      >
+        @for (metadata of nodeTypes; track metadata.type) {
+          <div
+            class="palette-item"
+            [class.palette-item--disabled]="!canAddNode(metadata.type)"
+            cdkDrag
+            [cdkDragData]="metadata.type"
+            [cdkDragDisabled]="!canAddNode(metadata.type)"
+          >
+            <span class="palette-grip" cdkDragHandle>
+              <mat-icon aria-hidden="true">{{ metadata.icon }}</mat-icon>
+            </span>
+            <span class="palette-copy">
+              <strong>{{ metadata.label }}</strong>
+              <small>{{ metadata.description }}</small>
+            </span>
+            <button
+              mat-icon-button
+              type="button"
+              [disabled]="!canAddNode(metadata.type)"
+              [attr.aria-label]="'Add ' + metadata.label + ' node'"
+              (click)="addNode(metadata.type)"
+            >
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+
+      <section class="validation-panel" aria-labelledby="validation-title">
+        <header>
+          <mat-icon aria-hidden="true">
+            {{ validationErrors().length ? 'warning_amber' : 'task_alt' }}
+          </mat-icon>
+          <h2 id="validation-title">Structure</h2>
+        </header>
+        @if (validationErrors().length) {
+          <p class="validation-summary">
+            {{ validationErrors().length }} issue{{ validationErrors().length === 1 ? '' : 's' }} to fix
+          </p>
+          <ul>
+            @for (error of validationErrors(); track error) {
+              <li>{{ error }}</li>
+            }
+          </ul>
+        } @else {
+          <p class="validation-success">All nodes connect from Start to an End.</p>
+        }
+      </section>
+    </aside>
+
+    <app-workflow-canvas
+      [nodes]="nodes()"
+      [connections]="connections()"
+      [selectedNodeId]="selectedNodeId()"
+      [pendingConnectionSourceId]="pendingConnectionSourceId()"
+      (nodeDropped)="addNode($event.type, $event.position)"
+      (nodePositionChanged)="updateNodePosition($event)"
+      (nodeActivated)="activateNode($event)"
+      (connectRequested)="beginConnection($event)"
+      (connectionRemoved)="removeConnection($event)"
+      (connectCancelled)="activateNode($event)"
+    />
+
+    <app-workflow-node-inspector
+      class="node-inspector"
+      [node]="selectedNode()"
+      (nodeChange)="updateNode($event)"
+      (removeNode)="removeNode($event)"
+    />
+  </section>
+</main>

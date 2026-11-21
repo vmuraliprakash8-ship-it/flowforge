@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light;
+  --ff-ink: #172b3a;
+  --ff-muted: #697b89;
+  --ff-border: #e4e9ed;
+  --ff-surface: #ffffff;
+  --ff-background: #f5f7fa;
+  --ff-primary: #226b70;
+  --ff-primary-soft: #e9f4f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ff-ink);
+  background: var(--ff-background);
+  font-family: Inter, Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}

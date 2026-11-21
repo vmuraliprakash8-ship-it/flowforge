@@ -1,0 +1,74 @@
+<aside class="sidebar">
+  <a class="brand" routerLink="/dashboard" aria-label="FlowForge home" (click)="navigate.emit()">
+    <span class="brand-mark"><mat-icon>account_tree</mat-icon></span>
+    <span class="brand-copy">
+      <strong>FlowForge</strong>
+      <small>WORKFLOW AUTOMATION</small>
+    </span>
+  </a>
+
+  <div class="workspace-card">
+    <span class="workspace-avatar">O</span>
+    <span class="workspace-copy">
+      <small>Workspace</small>
+      <strong>Operations</strong>
+    </span>
+  </div>
+
+  <p class="nav-label">WORKSPACE</p>
+  <nav aria-label="Main navigation">
+    <mat-nav-list>
+      <a
+        mat-list-item
+        class="nav-link"
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="navigate.emit()"
+      >
+        <mat-icon matListItemIcon aria-hidden="true">space_dashboard</mat-icon>
+        <span matListItemTitle>Overview</span>
+      </a>
+      <a
+        mat-list-item
+        class="nav-link"
+        routerLink="/workflows"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="navigate.emit()"
+      >
+        <mat-icon matListItemIcon aria-hidden="true">account_tree</mat-icon>
+        <span matListItemTitle>Workflows</span>
+      </a>
+      <a
+        mat-list-item
+        class="nav-link"
+        routerLink="/form-builder"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="navigate.emit()"
+      >
+        <mat-icon matListItemIcon aria-hidden="true">dynamic_form</mat-icon>
+        <span matListItemTitle>Form builder</span>
+      </a>
+      <a
+        mat-list-item
+        class="nav-link"
+        routerLink="/workflow-builder"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="navigate.emit()"
+      >
+        <mat-icon matListItemIcon aria-hidden="true">schema</mat-icon>
+        <span matListItemTitle>Workflow builder</span>
+      </a>
+    </mat-nav-list>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="footer-icon"><mat-icon aria-hidden="true">tips_and_updates</mat-icon></div>
+    <strong>Make work flow</strong>
+    <p>Monitor workflow activity and team tasks.</p>
+    <span>FLOWFORGE · 0.1</span>
+  </div>
+</aside>

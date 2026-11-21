@@ -1,0 +1,33 @@
+.workflow-form {
+  display: grid;
+  gap: 8px;
+  min-width: min(440px, 72vw);
+  padding-top: 0;
+}
+
+.dialog-intro {
+  margin: 0 0 8px;
+  color: var(--ff-muted);
+  font-size: 14px;
+}
+
+.workflow-form mat-form-field {
+  width: 100%;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 520px) {
+  .workflow-form {
+    min-width: 0;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

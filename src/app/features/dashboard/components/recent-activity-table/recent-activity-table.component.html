@@ -1,0 +1,65 @@
+<section class="activity-panel" aria-labelledby="recent-activity-title">
+  <header class="activity-heading">
+    <div>
+      <h2 id="recent-activity-title">Recent activity</h2>
+      <p>Latest updates from your workflows</p>
+    </div>
+    @if (activities.length > 0) {
+      <span class="activity-count">{{ activities.length }} updates</span>
+    }
+  </header>
+
+  @if (activities.length > 0) {
+    <div class="table-scroll">
+      <table>
+        <caption class="visually-hidden">Recent workflow activity</caption>
+        <thead>
+          <tr>
+            <th scope="col">Activity</th>
+            <th scope="col">Workflow</th>
+            <th scope="col" class="actor-column">Initiated by</th>
+            <th scope="col">Time</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (activity of activities; track activity.id) {
+            <tr>
+              <td class="activity-cell">
+                <span class="activity-icon" [attr.data-status]="activity.status">
+                  <mat-icon aria-hidden="true">
+                    {{
+                      activity.status === 'completed'
+                        ? 'check'
+                        : activity.status === 'attention'
+                          ? 'priority_high'
+                          : 'play_arrow'
+                    }}
+                  </mat-icon>
+                </span>
+                <span class="activity-copy">
+                  <strong>{{ activity.title }}</strong>
+                  <span>{{ activity.description }}</span>
+                </span>
+              </td>
+              <td class="workflow-cell">{{ activity.workflow }}</td>
+              <td class="actor-column">{{ activity.actor }}</td>
+              <td class="time-cell">{{ activity.time }}</td>
+              <td>
+                <span class="status-badge" [attr.data-status]="activity.status">
+                  <span></span>{{ statusLabels[activity.status] }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="activity-empty" role="status">
+      <span class="activity-empty__icon"><mat-icon aria-hidden="true">inbox</mat-icon></span>
+      <strong>No recent activity</strong>
+      <p>Workflow runs and updates will appear here.</p>
+    </div>
+  }
+</section>

@@ -1,0 +1,106 @@
+:host {
+  display: block;
+}
+
+.top-nav {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  gap: 14px;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--ff-border);
+  background: var(--ff-surface);
+}
+
+.menu-button {
+  display: none;
+  color: #526574;
+}
+
+.breadcrumb-slot {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.nav-spacer {
+  flex: 1;
+}
+
+.workspace-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #60737e;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #44a486;
+  box-shadow: 0 0 0 3px #e6f4ee;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #d5e5e2;
+  border-radius: 50%;
+  color: #1d666b;
+  background: #eff7f5;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.account-trigger {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+  padding: 0 8px;
+  color: #435765;
+}
+
+.account-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .top-nav {
+    min-height: 64px;
+    gap: 8px;
+    padding: 0 20px;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+
+  .workspace-status {
+    font-size: 0;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .account-name {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .top-nav {
+    padding: 0 12px;
+  }
+}

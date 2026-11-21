@@ -1,0 +1,10 @@
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  @for (breadcrumb of breadcrumbs(); track $index; let last = $last) {
+    @if (last) {
+      <span class="current" aria-current="page">{{ breadcrumb.label }}</span>
+    } @else {
+      <a [routerLink]="breadcrumb.url">{{ breadcrumb.label }}</a>
+      <span class="separator" aria-hidden="true">/</span>
+    }
+  }
+</nav>

@@ -1,0 +1,43 @@
+:host {
+  display: grid;
+  min-height: 55vh;
+  place-items: center;
+}
+
+.not-found {
+  max-width: 460px;
+  padding: 32px;
+  text-align: center;
+}
+
+.error-code {
+  color: var(--ff-primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: 30px;
+  letter-spacing: -0.8px;
+}
+
+p {
+  margin: 0 0 22px;
+  color: var(--ff-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--ff-primary);
+  font-size: 13px;
+  font-weight: 600;
+}

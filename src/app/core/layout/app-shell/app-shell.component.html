@@ -1,0 +1,25 @@
+<mat-sidenav-container class="shell-container">
+  <mat-sidenav
+    class="shell-sidenav"
+    [mode]="isMobile() ? 'over' : 'side'"
+    [opened]="!isMobile() || mobileNavOpen()"
+    (openedChange)="updateNavigationState($event)"
+  >
+    <app-sidebar (navigate)="closeNavigationOnMobile()" />
+  </mat-sidenav>
+
+  <mat-sidenav-content class="shell-content">
+    @if (user(); as currentUser) {
+      <app-top-nav
+        [user]="currentUser"
+        (menuToggle)="toggleNavigation()"
+        (logout)="logout()"
+      >
+        <app-breadcrumbs />
+      </app-top-nav>
+    }
+    <main class="page-main">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,160 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  padding: 32px 20px;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgb(41 117 117 / 9%), transparent 34%),
+    radial-gradient(ellipse at 88% 84%, rgb(34 107 112 / 8%), transparent 30%),
+    #f5f7fa;
+}
+
+.login-card {
+  width: min(100%, 440px);
+  padding: 40px;
+  border: 1px solid #e3e9ec;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgb(34 55 68 / 8%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #173a43;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--ff-primary);
+}
+
+.brand-mark mat-icon {
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+}
+
+.login-heading {
+  margin: 34px 0 24px;
+}
+
+.eyebrow {
+  color: var(--ff-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+h1 {
+  margin: 10px 0 8px;
+  color: var(--ff-ink);
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.75px;
+  line-height: 1.25;
+}
+
+.login-heading p {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.form-error {
+  margin: 0 0 8px;
+  color: #b3261e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.submit-button {
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.submit-spinner {
+  --mdc-circular-progress-active-indicator-color: #fff;
+}
+
+.demo-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px solid #e1ecea;
+  border-radius: 10px;
+  color: #41666a;
+  background: #f5faf9;
+}
+
+.demo-hint > mat-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  font-size: 18px;
+}
+
+.demo-hint p {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.demo-hint strong {
+  margin-bottom: 2px;
+  font-size: 11px;
+}
+
+.login-footer {
+  margin: 24px 0 0;
+  color: #87949d;
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-card {
+    padding: 30px 24px;
+    border-radius: 14px;
+  }
+}

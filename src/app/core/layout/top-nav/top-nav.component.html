@@ -1,0 +1,43 @@
+<header class="top-nav">
+  <button
+    mat-icon-button
+    class="menu-button"
+    type="button"
+    aria-label="Open navigation menu"
+    (click)="menuToggle.emit()"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <div class="breadcrumb-slot">
+    <ng-content />
+  </div>
+
+  <span class="nav-spacer"></span>
+  <span class="workspace-status">
+    <span class="status-dot"></span>
+    Demo environment
+  </span>
+  <button
+    mat-button
+    class="account-trigger"
+    type="button"
+    [matMenuTriggerFor]="accountMenu"
+    aria-label="Open account menu"
+  >
+    <span class="profile-avatar" aria-hidden="true">{{ initials() }}</span>
+    <span class="account-name">{{ user().fullName }}</span>
+    <mat-icon aria-hidden="true">expand_more</mat-icon>
+  </button>
+
+  <mat-menu #accountMenu="matMenu">
+    <a mat-menu-item routerLink="/profile">
+      <mat-icon>person_outline</mat-icon>
+      <span>My profile</span>
+    </a>
+    <button mat-menu-item type="button" (click)="logout.emit()">
+      <mat-icon>logout</mat-icon>
+      <span>Sign out</span>
+    </button>
+  </mat-menu>
+</header>

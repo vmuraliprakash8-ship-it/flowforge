@@ -1,0 +1,295 @@
+.workflows-page {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: var(--ff-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.035em;
+}
+
+.page-heading p,
+.empty-state p {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 14px;
+}
+
+.page-heading button {
+  flex: 0 0 auto;
+  min-height: 44px;
+}
+
+.page-heading button mat-icon {
+  margin-right: 4px;
+}
+
+.workflow-panel {
+  overflow: hidden;
+  border: 1px solid var(--ff-border);
+  border-radius: 12px;
+  background: var(--ff-surface);
+  box-shadow: 0 2px 8px rgb(23 43 58 / 3%);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 24px 6px;
+}
+
+.search-field {
+  width: min(380px, 100%);
+}
+
+.search-field mat-icon[matprefix] {
+  margin-right: 8px;
+  color: var(--ff-muted);
+}
+
+.status-filter {
+  width: 180px;
+}
+
+.result-count {
+  margin-left: auto;
+  padding-bottom: 22px;
+  color: var(--ff-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.workflow-table {
+  width: 100%;
+}
+
+.workflow-table th {
+  color: var(--ff-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.workflow-table td,
+.workflow-table th {
+  padding: 14px 18px;
+}
+
+.workflow-name,
+.owner-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.workflow-icon,
+.owner-avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--ff-primary-soft);
+  color: var(--ff-primary);
+}
+
+.workflow-icon mat-icon {
+  font-size: 19px;
+}
+
+.workflow-name strong {
+  display: block;
+  max-width: 360px;
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workflow-name small {
+  display: block;
+  max-width: 360px;
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--ff-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.owner-cell {
+  color: #435665;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.owner-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge[data-status='active'] {
+  background: #e8f5ed;
+  color: #287348;
+}
+
+.status-badge[data-status='paused'] {
+  background: #fff4df;
+  color: #9a6715;
+}
+
+.status-badge[data-status='draft'] {
+  background: #eef1f4;
+  color: #647381;
+}
+
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.delete-action {
+  color: #a44f4f;
+}
+
+mat-paginator {
+  border-top: 1px solid var(--ff-border);
+}
+
+.empty-state {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+}
+
+.empty-state strong {
+  margin: 14px 0 8px;
+  font-size: 16px;
+}
+
+.empty-state p {
+  max-width: 360px;
+  line-height: 1.6;
+}
+
+.empty-state button {
+  margin-top: 20px;
+}
+
+.empty-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--ff-primary-soft);
+  color: var(--ff-primary);
+}
+
+.error-message {
+  margin: 0 24px 12px;
+  color: #a44f4f;
+  font-size: 13px;
+}
+
+.loading-message {
+  margin: 0 24px 12px;
+  color: var(--ff-muted);
+  font-size: 13px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .page-heading {
+    align-items: flex-start;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+    padding: 18px 16px 2px;
+  }
+
+  .search-field {
+    width: 100%;
+  }
+
+  .status-filter {
+    flex: 1;
+    min-width: 150px;
+  }
+
+  .result-count {
+    padding-bottom: 22px;
+  }
+
+  .workflow-table {
+    min-width: 760px;
+  }
+}
+
+@media (max-width: 520px) {
+  .page-heading {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .page-heading button {
+    width: 100%;
+  }
+}

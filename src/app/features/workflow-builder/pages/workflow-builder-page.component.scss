@@ -1,0 +1,238 @@
+.workflow-builder {
+  max-width: 1540px;
+  margin: 0 auto;
+}
+
+.builder-heading,
+.builder-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.builder-heading {
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  color: var(--ff-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.035em;
+}
+
+.builder-heading p,
+.panel-heading p {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 12px;
+}
+
+.builder-actions button {
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+.builder-actions mat-icon {
+  margin-right: 4px;
+}
+
+.builder-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #d5e8e4;
+  border-radius: 8px;
+  background: #f2f8f6;
+  color: #28645c;
+  font-size: 13px;
+}
+
+.builder-message--error {
+  border-color: #f0d7d4;
+  background: #fff7f6;
+  color: #a3342d;
+}
+
+.editor-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 245px) minmax(420px, 1fr) minmax(245px, 280px);
+  align-items: start;
+  gap: 16px;
+}
+
+.editor-layout > app-workflow-canvas {
+  display: block;
+  min-width: 0;
+}
+
+.node-palette {
+  min-width: 0;
+  padding: 18px 14px;
+  border: 1px solid var(--ff-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 43 58 / 3%);
+}
+
+.panel-heading {
+  margin: 0 4px 16px;
+}
+
+.panel-heading h2 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+
+.palette-list {
+  display: grid;
+  gap: 8px;
+}
+
+.palette-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 5px;
+  border: 1px solid var(--ff-border);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.palette-item--disabled {
+  opacity: 0.48;
+}
+
+.palette-grip {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--ff-primary-soft);
+  color: var(--ff-primary);
+  cursor: grab;
+}
+
+.palette-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.palette-copy strong {
+  font-size: 12px;
+}
+
+.palette-copy small {
+  overflow: hidden;
+  color: var(--ff-muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-item button {
+  width: 34px;
+  height: 34px;
+}
+
+.validation-panel {
+  margin-top: 20px;
+  padding: 14px 12px;
+  border: 1px solid var(--ff-border);
+  border-radius: 9px;
+  background: #f8fafb;
+}
+
+.validation-panel header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.validation-panel header mat-icon {
+  color: #a8791d;
+}
+
+.validation-panel h2 {
+  margin: 0;
+  font-size: 12px;
+}
+
+.validation-summary,
+.validation-success {
+  margin: 8px 0 0;
+  color: #9a6715;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.validation-success {
+  color: #287348;
+  line-height: 1.5;
+}
+
+.validation-panel ul {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding-left: 17px;
+  color: #6d5940;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.node-inspector {
+  display: block;
+  min-width: 0;
+}
+
+@media (max-width: 1200px) {
+  .editor-layout {
+    grid-template-columns: minmax(190px, 220px) minmax(380px, 1fr);
+  }
+
+  .node-inspector {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 960px) {
+  .builder-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .palette-list {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .builder-actions {
+    width: 100%;
+  }
+
+  .builder-actions button {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}

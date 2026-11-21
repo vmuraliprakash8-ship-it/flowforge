@@ -1,0 +1,119 @@
+<main class="form-builder" aria-labelledby="builder-title">
+  <header class="builder-heading">
+    <div>
+      <span class="eyebrow">FORM DESIGNER</span>
+      <h1 id="builder-title">Dynamic form builder</h1>
+      <p>Create a form from reusable fields, then preview and export its configuration.</p>
+    </div>
+    <div class="heading-actions">
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="!fields().length"
+        (click)="togglePreview()"
+      >
+        <mat-icon aria-hidden="true">{{ isPreview() ? 'edit' : 'visibility' }}</mat-icon>
+        {{ isPreview() ? 'Edit form' : 'Preview' }}
+      </button>
+      <button mat-flat-button color="primary" type="button" (click)="saveConfiguration()">
+        <mat-icon aria-hidden="true">download</mat-icon>
+        Save JSON
+      </button>
+    </div>
+  </header>
+
+  @if (exportMessage()) {
+    <p
+      class="announcement"
+      [class.announcement--error]="exportMessageIsError()"
+      [attr.role]="exportMessageIsError() ? 'alert' : 'status'"
+    >
+      {{ exportMessage() }}
+    </p>
+  }
+
+  <section class="builder-layout" [class.builder-layout--preview]="isPreview()">
+    @if (!isPreview()) {
+      <aside class="field-library" aria-labelledby="field-library-title">
+        <div class="section-title">
+          <h2 id="field-library-title">Add a field</h2>
+          <p>Choose a field type to add it to your form.</p>
+        </div>
+        <div class="field-type-list">
+          @for (fieldType of fieldTypes; track fieldType.type) {
+            <button type="button" class="field-type-button" (click)="addField(fieldType.type)">
+              <span><mat-icon aria-hidden="true">{{ fieldType.icon }}</mat-icon></span>
+              <strong>{{ fieldType.label }}</strong>
+              <mat-icon class="add-icon" aria-hidden="true">add</mat-icon>
+            </button>
+          }
+        </div>
+        <div class="library-tip">
+          <mat-icon aria-hidden="true">lightbulb</mat-icon>
+          <p>Mark fields as required to validate them when the form is submitted.</p>
+        </div>
+      </aside>
+    }
+
+    <section class="form-canvas" [attr.aria-label]="isPreview() ? 'Form preview' : 'Form fields'">
+      @if (isPreview()) {
+        <div class="canvas-heading">
+          <span class="canvas-icon"><mat-icon aria-hidden="true">visibility</mat-icon></span>
+          <div>
+            <h2>Preview</h2>
+            <p>This is how your form will appear.</p>
+          </div>
+        </div>
+        <article class="preview-card">
+          <h3>{{ formTitle() || 'Untitled form' }}</h3>
+          @if (fields().length) {
+            <app-dynamic-form-renderer
+              [fields]="fields()"
+              (formSubmitted)="showSubmittedValues($event)"
+            />
+          }
+          @if (submittedValues(); as values) {
+            <div class="submission-result">
+              <strong>Form submitted</strong>
+              <pre>{{ values }}</pre>
+            </div>
+          }
+        </article>
+      } @else {
+        <div class="canvas-heading">
+          <span class="canvas-icon"><mat-icon aria-hidden="true">tune</mat-icon></span>
+          <div>
+            <h2>Build your form</h2>
+            <p>Set a title, configure each field, and arrange the fields below.</p>
+          </div>
+        </div>
+        <mat-form-field appearance="outline" class="form-title-field">
+          <mat-label>Form title</mat-label>
+          <input matInput [value]="formTitle()" maxlength="80" (input)="updateTitle($event)" />
+        </mat-form-field>
+
+        @if (fields().length) {
+          <div class="field-editor-list">
+            @for (field of fields(); track field.id; let index = $index) {
+              <div class="field-editor-row">
+                <span class="field-index">{{ index + 1 }}</span>
+                <app-form-field-editor
+                  [field]="field"
+                  [typeLabel]="fieldTypeLabel(field.type)"
+                  (fieldChange)="updateField(field.id, $event)"
+                  (remove)="removeField(field.id)"
+                />
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="empty-canvas" role="status">
+            <span><mat-icon aria-hidden="true">post_add</mat-icon></span>
+            <strong>Your form is empty</strong>
+            <p>Select a field type to get started. It will appear here for configuration.</p>
+          </div>
+        }
+      }
+    </section>
+  </section>
+</main>

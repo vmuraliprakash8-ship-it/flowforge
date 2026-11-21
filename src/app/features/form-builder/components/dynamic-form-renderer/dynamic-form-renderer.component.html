@@ -1,0 +1,99 @@
+<form class="dynamic-form" [formGroup]="form" (ngSubmit)="submit()">
+  @for (field of fields; track field.id) {
+    @switch (field.type) {
+      @case ('text') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ field.label }}</mat-label>
+          <input matInput type="text" [required]="field.required" [formControl]="controlFor(field.id)" />
+          @if (controlFor(field.id).hasError('required') && controlFor(field.id).touched) {
+            <mat-error>This field is required.</mat-error>
+          }
+        </mat-form-field>
+      }
+      @case ('textarea') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ field.label }}</mat-label>
+          <textarea matInput rows="3" [required]="field.required" [formControl]="controlFor(field.id)"></textarea>
+          @if (controlFor(field.id).hasError('required') && controlFor(field.id).touched) {
+            <mat-error>This field is required.</mat-error>
+          }
+        </mat-form-field>
+      }
+      @case ('number') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ field.label }}</mat-label>
+          <input matInput type="number" [required]="field.required" [formControl]="controlFor(field.id)" />
+          @if (controlFor(field.id).hasError('required') && controlFor(field.id).touched) {
+            <mat-error>This field is required.</mat-error>
+          }
+        </mat-form-field>
+      }
+      @case ('dropdown') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ field.label }}</mat-label>
+          <mat-select [required]="field.required" [formControl]="controlFor(field.id)">
+            @for (option of field.options ?? []; track option) {
+              <mat-option [value]="option">{{ option }}</mat-option>
+            }
+          </mat-select>
+          @if (controlFor(field.id).hasError('required') && controlFor(field.id).touched) {
+            <mat-error>This field is required.</mat-error>
+          }
+        </mat-form-field>
+      }
+      @case ('checkbox') {
+        <div class="checkbox-field">
+          <mat-checkbox [formControl]="controlFor(field.id)" [required]="field.required">
+            {{ field.label }}
+            @if (field.required) {
+              <span aria-hidden="true">*</span>
+              <span class="visually-hidden"> required</span>
+            }
+          </mat-checkbox>
+          @if (field.required && controlFor(field.id).invalid && controlFor(field.id).touched) {
+            <span class="field-error">This field is required.</span>
+          }
+        </div>
+      }
+      @case ('radio') {
+        <fieldset class="radio-field">
+          <legend>
+            {{ field.label }}
+            @if (field.required) {
+              <span aria-hidden="true">*</span>
+              <span class="visually-hidden"> required</span>
+            }
+          </legend>
+          <mat-radio-group
+            [required]="field.required"
+            [formControl]="controlFor(field.id)"
+            [attr.aria-label]="field.label"
+          >
+            @for (option of field.options ?? []; track option) {
+              <mat-radio-button [value]="option">{{ option }}</mat-radio-button>
+            }
+          </mat-radio-group>
+          @if (controlFor(field.id).hasError('required') && controlFor(field.id).touched) {
+            <span class="field-error">This field is required.</span>
+          }
+        </fieldset>
+      }
+      @case ('date') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ field.label }}</mat-label>
+          <input matInput [required]="field.required" [matDatepicker]="datePicker" [formControl]="controlFor(field.id)" />
+          <mat-datepicker-toggle matIconSuffix [for]="datePicker" />
+          <mat-datepicker #datePicker />
+          @if (controlFor(field.id).hasError('required') && controlFor(field.id).touched) {
+            <mat-error>This field is required.</mat-error>
+          }
+        </mat-form-field>
+      }
+    }
+  }
+
+  <button mat-flat-button color="primary" type="submit">
+    <mat-icon aria-hidden="true">send</mat-icon>
+    {{ submitLabel }}
+  </button>
+</form>

@@ -1,0 +1,132 @@
+<section class="canvas-panel" aria-labelledby="canvas-title">
+  <header class="canvas-toolbar">
+    <div>
+      <h2 id="canvas-title">Canvas</h2>
+      <p>{{ nodes.length }} nodes <span aria-hidden="true">·</span> {{ connections.length }} connections</p>
+    </div>
+    @if (pendingConnectionSourceId) {
+      <button mat-stroked-button type="button" (click)="connectCancelled.emit(pendingConnectionSourceId)">
+        <mat-icon aria-hidden="true">close</mat-icon>
+        Cancel connect
+      </button>
+    } @else {
+      <span class="canvas-hint">Drag from the library · drag a node header to move</span>
+    }
+  </header>
+
+  <div class="canvas-scroll">
+    <div
+      #workflowCanvas
+      class="workflow-canvas"
+      [class.workflow-canvas--connect-mode]="pendingConnectionSourceId"
+      [style.min-height.px]="canvasHeight"
+      cdkDropList
+      id="workflow-canvas"
+      [cdkDropListData]="nodes"
+      [cdkDropListConnectedTo]="canvasDropListIds"
+      [cdkDropListSortingDisabled]="true"
+      (cdkDropListDropped)="dropNode($event)"
+    >
+      <svg class="connection-layer" role="group" aria-label="Workflow connections">
+        <defs>
+          <marker
+            id="workflow-arrowhead"
+            markerWidth="8"
+            markerHeight="8"
+            refX="7"
+            refY="4"
+            orient="auto"
+            markerUnits="strokeWidth"
+          >
+            <path d="M 0 0 L 8 4 L 0 8 z" />
+          </marker>
+        </defs>
+        @for (connection of connections; track connection.id) {
+          <path
+            class="connection-path"
+            [class.connection-path--branch]="connection.branch"
+            [attr.d]="connectorPath(connection)"
+            marker-end="url(#workflow-arrowhead)"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="connectionDescription(connection)"
+            (click)="connectionRemoved.emit(connection.id)"
+            (keydown.enter)="connectionRemoved.emit(connection.id)"
+            (keydown.space)="connectionRemoved.emit(connection.id); $event.preventDefault()"
+          >
+            <title>Click to remove this connection</title>
+          </path>
+          @if (connection.branch) {
+            <text
+              class="connection-label"
+              [attr.x]="connectorLabelPosition(connection).x"
+              [attr.y]="connectorLabelPosition(connection).y"
+            >
+              {{ connection.branch }}
+            </text>
+          }
+        }
+      </svg>
+
+      @for (node of nodes; track node.id) {
+        <article
+          class="workflow-node"
+          [attr.data-type]="node.type"
+          [class.workflow-node--selected]="selectedNodeId === node.id"
+          [class.workflow-node--source]="pendingConnectionSourceId === node.id"
+          [style.left.px]="node.x"
+          [style.top.px]="node.y"
+          cdkDrag
+          cdkDragBoundary=".workflow-canvas"
+          [cdkDragData]="node.id"
+          (cdkDragEnded)="finishNodeDrag(node, $event)"
+        >
+          <header class="node-header" cdkDragHandle>
+            <span class="node-icon"><mat-icon aria-hidden="true">{{ nodeTypeIcon(node.type) }}</mat-icon></span>
+            <span class="node-type-label">{{ nodeTypeLabel(node.type) }}</span>
+            <mat-icon class="drag-indicator" aria-hidden="true">drag_indicator</mat-icon>
+          </header>
+          <button
+            class="node-main"
+            type="button"
+            [attr.aria-label]="'Select ' + node.label"
+            (click)="nodeActivated.emit(node.id)"
+          >
+            <strong>{{ node.label }}</strong>
+            <small>{{ nodeSummary(node) }}</small>
+          </button>
+          <footer class="node-actions">
+            <span>
+              @if (pendingConnectionSourceId === node.id) {
+                Choose target
+              } @else {
+                {{ outgoingCount(node.id) }} outgoing
+              }
+            </span>
+            <button
+              mat-icon-button
+              type="button"
+              [disabled]="node.type === 'end' || outgoingCount(node.id) >= (node.type === 'condition' ? 2 : 1)"
+              [attr.aria-label]="'Connect from ' + node.label"
+              (click)="connectRequested.emit(node.id)"
+            >
+              <mat-icon>share</mat-icon>
+            </button>
+          </footer>
+        </article>
+      }
+
+      @if (!nodes.length) {
+        <div class="canvas-empty">
+          <span><mat-icon aria-hidden="true">account_tree</mat-icon></span>
+          <strong>Start building your workflow</strong>
+          <p>Drag a node here or use Add in the node library.</p>
+        </div>
+      }
+    </div>
+  </div>
+  <p class="connection-help">
+    <mat-icon aria-hidden="true">lightbulb</mat-icon>
+    Choose the connect icon on a node, then select its target. Click a connector to remove it.
+  </p>
+</section>

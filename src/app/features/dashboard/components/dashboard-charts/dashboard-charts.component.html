@@ -1,0 +1,75 @@
+<section class="charts-grid" aria-label="Workflow insights">
+  <article class="chart-panel" aria-labelledby="workflow-chart-title">
+    <header class="chart-heading">
+      <div>
+        <h2 id="workflow-chart-title">Workflow executions</h2>
+        <p>Daily runs over the last 7 days</p>
+      </div>
+      <span class="chart-heading__icon chart-heading__icon--teal">
+        <mat-icon aria-hidden="true">show_chart</mat-icon>
+      </span>
+    </header>
+
+    @if (workflowTrend.length > 0) {
+      <div class="line-chart">
+        <canvas
+          #workflowCanvas
+          role="img"
+          aria-label="Line chart of workflow executions over the last seven days"
+        ></canvas>
+      </div>
+      <ul class="visually-hidden" aria-label="Workflow executions by day">
+        @for (point of workflowTrend; track point.day) {
+          <li>{{ point.day }}: {{ point.executions }} executions</li>
+        }
+      </ul>
+    } @else {
+      <div class="chart-empty" role="status">
+        <mat-icon aria-hidden="true">query_stats</mat-icon>
+        <p>No workflow execution data for this period.</p>
+      </div>
+    }
+  </article>
+
+  <article class="chart-panel" aria-labelledby="task-chart-title">
+    <header class="chart-heading">
+      <div>
+        <h2 id="task-chart-title">Task distribution</h2>
+        <p>Tasks by current status</p>
+      </div>
+      <span class="chart-heading__icon chart-heading__icon--blue">
+        <mat-icon aria-hidden="true">donut_small</mat-icon>
+      </span>
+    </header>
+
+    @if (taskTotal > 0) {
+      <div class="distribution">
+        <div class="doughnut-chart">
+          <canvas
+            #taskCanvas
+            role="img"
+            aria-label="Doughnut chart of tasks by current status"
+          ></canvas>
+          <div class="doughnut-center" aria-hidden="true">
+            <strong>{{ taskTotal }}</strong>
+            <span>Tasks</span>
+          </div>
+        </div>
+        <ul class="chart-legend" aria-label="Task status counts">
+          @for (item of taskStatus; track item.label) {
+            <li>
+              <span class="legend-dot" [style.backgroundColor]="item.color"></span>
+              <span class="legend-label">{{ item.label }}</span>
+              <strong>{{ item.count }}</strong>
+            </li>
+          }
+        </ul>
+      </div>
+    } @else {
+      <div class="chart-empty" role="status">
+        <mat-icon aria-hidden="true">donut_small</mat-icon>
+        <p>No tasks to display yet.</p>
+      </div>
+    }
+  </article>
+</section>

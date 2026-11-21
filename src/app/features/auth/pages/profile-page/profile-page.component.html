@@ -1,0 +1,41 @@
+<section class="profile-page" aria-labelledby="profile-title">
+  <header class="page-heading">
+    <span class="eyebrow">ACCOUNT</span>
+    <h1 id="profile-title">My profile</h1>
+    <p>View the details for your FlowForge account.</p>
+  </header>
+
+  @if (user(); as profile) {
+    <article class="profile-card">
+      <div class="identity">
+        <span class="profile-avatar">{{ initials() }}</span>
+        <div>
+          <h2>{{ profile.fullName }}</h2>
+          <p>{{ profile.role }}</p>
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <div class="detail-row">
+          <span class="detail-icon"><mat-icon>mail_outline</mat-icon></span>
+          <div>
+            <span class="detail-label">Email address</span>
+            <strong>{{ profile.email }}</strong>
+          </div>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon"><mat-icon>admin_panel_settings</mat-icon></span>
+          <div>
+            <span class="detail-label">Role</span>
+            <strong>{{ profile.role }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <p class="demo-note">
+        <mat-icon>info_outline</mat-icon>
+        This is a demo profile. Account management will be connected to the API in a later phase.
+      </p>
+    </article>
+  }
+</section>

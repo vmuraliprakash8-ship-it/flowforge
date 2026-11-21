@@ -1,0 +1,38 @@
+<article class="field-editor">
+  <div class="field-editor__top">
+    <span class="field-type">{{ typeLabel }}</span>
+    <button
+      mat-icon-button
+      type="button"
+      [attr.aria-label]="'Remove ' + field.label"
+      (click)="remove.emit()"
+    >
+      <mat-icon>delete_outline</mat-icon>
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Field label</mat-label>
+    <input matInput [value]="field.label" maxlength="80" (input)="updateLabel($event)" />
+  </mat-form-field>
+
+  @if (field.type === 'dropdown' || field.type === 'radio') {
+    <mat-form-field appearance="outline">
+      <mat-label>Options</mat-label>
+      <input
+        matInput
+        [value]="field.options?.join(', ') ?? ''"
+        placeholder="Option 1, Option 2"
+        (input)="updateOptions($event)"
+      />
+      <mat-hint>Separate choices with commas.</mat-hint>
+    </mat-form-field>
+  }
+
+  <mat-checkbox
+    [checked]="field.required"
+    (change)="fieldChange.emit({ required: $event.checked })"
+  >
+    Required
+  </mat-checkbox>
+</article>

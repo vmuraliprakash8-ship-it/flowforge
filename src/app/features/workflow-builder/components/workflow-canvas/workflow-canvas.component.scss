@@ -1,0 +1,265 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.canvas-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ff-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 43 58 / 3%);
+}
+
+.canvas-toolbar {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ff-border);
+}
+
+.canvas-toolbar h2 {
+  margin: 0 0 3px;
+  font-size: 15px;
+}
+
+.canvas-toolbar p {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 11px;
+}
+
+.canvas-toolbar button {
+  flex: 0 0 auto;
+}
+
+.canvas-hint {
+  color: var(--ff-muted);
+  font-size: 10px;
+  text-align: right;
+}
+
+.canvas-scroll {
+  overflow: auto;
+}
+
+.workflow-canvas {
+  position: relative;
+  min-width: 520px;
+  overflow: hidden;
+  background-color: #fbfcfd;
+  background-image: radial-gradient(#d9e1e6 0.8px, transparent 0.8px);
+  background-size: 22px 22px;
+}
+
+.workflow-canvas--connect-mode {
+  cursor: crosshair;
+  background-color: #f5faf9;
+}
+
+.connection-layer {
+  position: absolute;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.connection-path {
+  fill: none;
+  stroke: #8ba2b0;
+  stroke-width: 2;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.connection-path:hover,
+.connection-path:focus {
+  stroke: var(--ff-primary);
+  stroke-width: 3;
+}
+
+.connection-path--branch {
+  stroke: #598c86;
+}
+
+.connection-layer marker path {
+  fill: #8ba2b0;
+}
+
+.connection-label {
+  fill: #28645c;
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fbfcfd;
+  stroke-width: 5px;
+}
+
+.workflow-node {
+  position: absolute;
+  z-index: 1;
+  width: 228px;
+  min-height: 132px;
+  overflow: hidden;
+  border: 1px solid #dce4e8;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgb(23 43 58 / 8%);
+}
+
+.workflow-node--selected,
+.workflow-node--source {
+  border-color: #4a8888;
+  box-shadow: 0 0 0 2px rgb(74 136 136 / 18%);
+}
+
+.workflow-node--source {
+  border-color: #b9852d;
+}
+
+.node-header {
+  display: flex;
+  height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-bottom: 1px solid #edf0f2;
+  cursor: grab;
+}
+
+.node-icon {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--ff-primary-soft);
+  color: var(--ff-primary);
+}
+
+.node-type-label {
+  flex: 1;
+  color: #425765;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.drag-indicator {
+  color: #9aa8b2;
+}
+
+.node-main {
+  display: grid;
+  width: 100%;
+  gap: 5px;
+  padding: 10px 12px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ff-ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.node-main strong,
+.node-main small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.node-main strong {
+  font-size: 12px;
+}
+
+.node-main small {
+  color: var(--ff-muted);
+  font-size: 10px;
+}
+
+.node-actions {
+  display: flex;
+  height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 12px;
+  border-top: 1px solid #f0f2f4;
+  color: var(--ff-muted);
+  font-size: 10px;
+}
+
+.node-actions button {
+  width: 28px;
+  height: 28px;
+  color: var(--ff-primary);
+}
+
+.canvas-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: var(--ff-muted);
+  text-align: center;
+  pointer-events: none;
+}
+
+.canvas-empty > span {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--ff-primary-soft);
+  color: var(--ff-primary);
+}
+
+.canvas-empty strong {
+  margin: 14px 0 6px;
+  color: var(--ff-ink);
+  font-size: 14px;
+}
+
+.canvas-empty p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.connection-help {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 11px 14px;
+  border-top: 1px solid var(--ff-border);
+  color: var(--ff-muted);
+  font-size: 10px;
+}
+
+.connection-help mat-icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: #bd8a2c;
+  font-size: 17px;
+}
+
+@media (max-width: 520px) {
+  .canvas-toolbar {
+    align-items: flex-start;
+  }
+
+  .canvas-hint {
+    max-width: 130px;
+  }
+}

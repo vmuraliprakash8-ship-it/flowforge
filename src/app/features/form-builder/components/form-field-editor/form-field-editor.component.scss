@@ -1,0 +1,27 @@
+.field-editor {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px 14px;
+  border: 1px solid var(--ff-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.field-editor__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.field-type {
+  color: var(--ff-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+mat-form-field {
+  width: 100%;
+}

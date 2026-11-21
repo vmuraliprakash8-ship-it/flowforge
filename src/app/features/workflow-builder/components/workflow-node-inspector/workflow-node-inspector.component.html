@@ -1,0 +1,68 @@
+<section class="inspector" aria-labelledby="inspector-title">
+  <header class="inspector-heading">
+    <span class="inspector-icon"><mat-icon aria-hidden="true">tune</mat-icon></span>
+    <div>
+      <h2 id="inspector-title">Properties</h2>
+      <p>Configure the selected node.</p>
+    </div>
+  </header>
+
+  @if (node) {
+    <div class="node-type">{{ node.type }}</div>
+    <mat-form-field appearance="outline">
+      <mat-label>Node name</mat-label>
+      <input
+        matInput
+        [value]="node.label"
+        maxlength="80"
+        (input)="updateProperty('label', $event)"
+      />
+    </mat-form-field>
+
+    @if (node.type === 'approval' || node.type === 'task') {
+      <mat-form-field appearance="outline">
+        <mat-label>{{ node.type === 'approval' ? 'Approver' : 'Assigned to' }}</mat-label>
+        <input
+          matInput
+          [value]="node.assignee"
+          (input)="updateProperty('assignee', $event)"
+        />
+      </mat-form-field>
+    }
+
+    @if (node.type === 'condition') {
+      <mat-form-field appearance="outline">
+        <mat-label>Condition expression</mat-label>
+        <textarea
+          matInput
+          rows="4"
+          [value]="node.condition"
+          placeholder="e.g. request.amount > 500"
+          (input)="updateProperty('condition', $event)"
+        ></textarea>
+        <mat-hint>Connect two branches: Yes and No.</mat-hint>
+      </mat-form-field>
+    } @else {
+      <mat-form-field appearance="outline">
+        <mat-label>Description</mat-label>
+        <textarea
+          matInput
+          rows="4"
+          [value]="node.description"
+          (input)="updateProperty('description', $event)"
+        ></textarea>
+      </mat-form-field>
+    }
+
+    <button mat-stroked-button color="warn" type="button" (click)="removeNode.emit(node.id)">
+      <mat-icon aria-hidden="true">delete_outline</mat-icon>
+      Remove node
+    </button>
+  } @else {
+    <div class="inspector-empty">
+      <mat-icon aria-hidden="true">touch_app</mat-icon>
+      <strong>Select a node</strong>
+      <p>Choose a node on the canvas to edit its properties.</p>
+    </div>
+  }
+</section>

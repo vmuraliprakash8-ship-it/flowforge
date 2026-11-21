@@ -1,0 +1,92 @@
+<main class="dashboard" aria-labelledby="dashboard-title" [attr.aria-busy]="isLoading()">
+  <header class="dashboard-heading">
+    <div>
+      <span class="eyebrow">WORKSPACE OVERVIEW</span>
+      <h1 id="dashboard-title">Welcome, {{ firstName() }}</h1>
+      <p>Here's what's happening across your workflows today.</p>
+    </div>
+    <div class="date-range" aria-label="Showing the last 7 days">
+      <mat-icon aria-hidden="true">calendar_today</mat-icon>
+      <span>Last 7 days</span>
+    </div>
+  </header>
+
+  @if (isLoading()) {
+    <section class="summary-grid" aria-label="Loading dashboard metrics">
+      @for (skeleton of metricSkeletons; track skeleton) {
+        <div class="metric-skeleton" aria-hidden="true">
+          <span class="skeleton skeleton-icon"></span>
+          <span class="skeleton skeleton-label"></span>
+          <span class="skeleton skeleton-value"></span>
+          <span class="skeleton skeleton-note"></span>
+        </div>
+      }
+    </section>
+
+    <section class="statistics-grid" aria-label="Loading statistics">
+      @for (skeleton of statisticSkeletons; track skeleton) {
+        <div class="panel-skeleton" aria-hidden="true">
+          <span class="skeleton skeleton-heading"></span>
+          <span class="skeleton skeleton-label"></span>
+          <span class="skeleton skeleton-value"></span>
+          <span class="skeleton skeleton-label"></span>
+          <span class="skeleton skeleton-value"></span>
+        </div>
+      }
+    </section>
+
+    <p class="loading-message" role="status">
+      <mat-icon aria-hidden="true">hourglass_empty</mat-icon>
+      Loading your dashboard...
+    </p>
+  } @else {
+    <section class="summary-grid" aria-label="Key performance indicators">
+      @for (metric of dashboard.summary; track metric.label) {
+        <app-dashboard-metric-card [metric]="metric" variant="summary" />
+      }
+    </section>
+
+    <section class="statistics-grid" aria-label="Workflow and task statistics">
+      <article class="statistics-panel" aria-labelledby="workflow-stats-title">
+        <header class="panel-heading">
+          <div>
+            <h2 id="workflow-stats-title">Workflow statistics</h2>
+            <p>At a glance</p>
+          </div>
+          <span class="panel-icon panel-icon--teal">
+            <mat-icon aria-hidden="true">account_tree</mat-icon>
+          </span>
+        </header>
+        <div class="compact-metrics">
+          @for (metric of dashboard.workflowStats; track metric.label) {
+            <app-dashboard-metric-card [metric]="metric" variant="compact" />
+          }
+        </div>
+      </article>
+
+      <article class="statistics-panel" aria-labelledby="task-stats-title">
+        <header class="panel-heading">
+          <div>
+            <h2 id="task-stats-title">Task statistics</h2>
+            <p>Current task pipeline</p>
+          </div>
+          <span class="panel-icon panel-icon--blue">
+            <mat-icon aria-hidden="true">checklist</mat-icon>
+          </span>
+        </header>
+        <div class="compact-metrics">
+          @for (metric of dashboard.taskStats; track metric.label) {
+            <app-dashboard-metric-card [metric]="metric" variant="compact" />
+          }
+        </div>
+      </article>
+    </section>
+
+    <app-dashboard-charts
+      [workflowTrend]="dashboard.workflowTrend"
+      [taskStatus]="dashboard.taskStatus"
+    />
+
+    <app-recent-activity-table [activities]="dashboard.recentActivity" />
+  }
+</main>

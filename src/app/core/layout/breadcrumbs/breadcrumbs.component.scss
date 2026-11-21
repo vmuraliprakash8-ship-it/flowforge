@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.breadcrumbs {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  color: #82909a;
+  font-size: 12px;
+}
+
+.breadcrumbs a {
+  transition: color 140ms ease;
+}
+
+.breadcrumbs a:hover {
+  color: var(--ff-primary);
+}
+
+.separator {
+  color: #aab4ba;
+}
+
+.current {
+  overflow: hidden;
+  color: #435765;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

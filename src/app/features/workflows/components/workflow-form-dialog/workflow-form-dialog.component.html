@@ -1,0 +1,67 @@
+<h2 mat-dialog-title>{{ data.workflow ? 'Edit workflow' : 'Create workflow' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content class="workflow-form">
+    <p class="dialog-intro">
+      {{ data.workflow ? 'Update the details for this workflow.' : 'Set up a workflow for your team.' }}
+    </p>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Workflow name</mat-label>
+      <input matInput formControlName="name" maxlength="60" placeholder="e.g. New employee onboarding" />
+      @if (form.controls.name.hasError('required') && form.controls.name.touched) {
+        <mat-error>A workflow name is required.</mat-error>
+      } @else if (form.controls.name.hasError('pattern') && form.controls.name.touched) {
+        <mat-error>A workflow name cannot be blank.</mat-error>
+      } @else if (form.controls.name.hasError('minlength') && form.controls.name.touched) {
+        <mat-error>Use at least 3 characters.</mat-error>
+      } @else if (form.controls.name.hasError('maxlength')) {
+        <mat-error>Use 60 characters or fewer.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <textarea
+        matInput
+        formControlName="description"
+        maxlength="240"
+        rows="3"
+        placeholder="What does this workflow do?"
+      ></textarea>
+      <mat-hint align="end">{{ form.controls.description.value.length }}/240</mat-hint>
+      @if (form.controls.description.hasError('maxlength')) {
+        <mat-error>Use 240 characters or fewer.</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Owner</mat-label>
+        <input matInput formControlName="owner" maxlength="50" placeholder="Name" />
+        @if (form.controls.owner.hasError('required') && form.controls.owner.touched) {
+          <mat-error>An owner is required.</mat-error>
+        } @else if (form.controls.owner.hasError('pattern') && form.controls.owner.touched) {
+          <mat-error>An owner cannot be blank.</mat-error>
+        } @else if (form.controls.owner.hasError('maxlength')) {
+          <mat-error>Use 50 characters or fewer.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          @for (status of statuses; track status) {
+            <mat-option [value]="status">{{ status | titlecase }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button color="primary" type="submit">
+      {{ data.workflow ? 'Save changes' : 'Create workflow' }}
+    </button>
+  </mat-dialog-actions>
+</form>

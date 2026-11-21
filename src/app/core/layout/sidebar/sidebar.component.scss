@@ -1,0 +1,167 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.sidebar {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 24px 16px 18px;
+  background: var(--ff-surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.brand-mark,
+.workspace-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--ff-primary);
+}
+
+.brand-mark mat-icon {
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+}
+
+.brand-copy,
+.workspace-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.brand-copy strong {
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+
+.brand-copy small {
+  margin-top: 3px;
+  color: var(--ff-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.05px;
+}
+
+.workspace-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  padding: 12px 10px;
+  border: 1px solid var(--ff-border);
+  border-radius: 10px;
+}
+
+.workspace-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: #24656a;
+  background: #e4f1ef;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.workspace-copy {
+  flex: 1;
+  gap: 2px;
+}
+
+.workspace-copy small {
+  color: var(--ff-muted);
+  font-size: 11px;
+}
+
+.workspace-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.workspace-card > mat-icon {
+  color: var(--ff-muted);
+}
+
+.nav-label {
+  margin: 30px 12px 8px;
+  color: #87949d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+nav {
+  margin: 0 -4px;
+}
+
+.nav-link {
+  height: 44px !important;
+  border-radius: 8px;
+  color: #526574;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav-link mat-icon {
+  color: #71838e;
+}
+
+.nav-link.active {
+  color: #175b5f;
+  background: var(--ff-primary-soft);
+  font-weight: 600;
+}
+
+.nav-link.active mat-icon {
+  color: var(--ff-primary);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 12px 4px;
+}
+
+.footer-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--ff-primary);
+  background: var(--ff-primary-soft);
+}
+
+.sidebar-footer > strong {
+  font-size: 12px;
+}
+
+.sidebar-footer p {
+  margin: 6px 0 20px;
+  color: var(--ff-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sidebar-footer > span {
+  color: #98a4ab;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
